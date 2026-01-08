@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  name: adaptive-kube-security
+spec:
+  selector:
+    matchLabels:
+      app: adaptive-kube-security
+  template:
+    metadata:
+      labels:
+        app: adaptive-kube-security
+    spec:
+      hostPID: true
+      containers:
+      - name: node-agent
+        image: adaptive-kube-security:stub
+        securityContext:
+          privileged: true
